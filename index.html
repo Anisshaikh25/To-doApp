@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasky — Your Smart To-Do App</title>
+  <meta name="description" content="Tasky is a beautiful and intuitive to-do app to manage your tasks, set priorities, and boost your productivity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">Tasky</span>
+        </div>
+        <p class="header-date" id="header-date"></p>
+      </div>
+      <div class="header-right">
+        <div class="progress-ring-wrap" title="Tasks completed today">
+          <svg class="progress-ring" width="52" height="52" viewBox="0 0 52 52">
+            <circle class="progress-ring__bg" cx="26" cy="26" r="22" />
+            <circle class="progress-ring__fill" id="progress-ring-fill" cx="26" cy="26" r="22" />
+          </svg>
+          <span class="progress-ring__text" id="progress-text">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" aria-label="Task statistics">
+      <div class="stat-card" id="stat-total">
+        <span class="stat-number" id="stat-total-num">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card" id="stat-active">
+        <span class="stat-number" id="stat-active-num">0</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <div class="stat-card" id="stat-done">
+        <span class="stat-number" id="stat-done-num">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat-card" id="stat-high">
+        <span class="stat-number" id="stat-high-num">0</span>
+        <span class="stat-label">High Priority</span>
+      </div>
+    </section>
+
+    <!-- Input Area -->
+    <section class="input-section" aria-label="Add new task">
+      <div class="input-card">
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="Add a new task…"
+            maxlength="120"
+            autocomplete="off"
+            aria-label="New task"
+          />
+          <button class="add-btn" id="add-btn" aria-label="Add task">
+            <span class="add-btn-icon">+</span>
+          </button>
+        </div>
+        <div class="input-options">
+          <div class="option-group">
+            <label class="option-label" for="priority-select">Priority</label>
+            <select id="priority-select" class="option-select" aria-label="Task priority">
+              <option value="none">None</option>
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label class="option-label" for="category-select">Category</label>
+            <select id="category-select" class="option-select" aria-label="Task category">
+              <option value="general">📌 General</option>
+              <option value="work">💼 Work</option>
+              <option value="personal">🧘 Personal</option>
+              <option value="shopping">🛒 Shopping</option>
+              <option value="health">❤️ Health</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label class="option-label" for="due-date">Due Date</label>
+            <input type="date" id="due-date" class="option-select date-input" aria-label="Due date" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="filter-bar" aria-label="Filter and sort tasks">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-tab" data-filter="active" id="filter-active">Active</button>
+        <button class="filter-tab" data-filter="completed" id="filter-completed">Done</button>
+        <button class="filter-tab" data-filter="high" id="filter-high">🔴 High</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sort-select" class="option-select sort-select" aria-label="Sort tasks">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="priority">By Priority</option>
+          <option value="due">By Due Date</option>
+          <option value="az">A → Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Search tasks…"
+        aria-label="Search tasks"
+      />
+    </div>
+
+    <!-- Task List -->
+    <main class="task-list-wrap" aria-label="Task list">
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state" aria-live="polite">
+        <div class="empty-icon">🎯</div>
+        <h2 class="empty-title">No tasks yet!</h2>
+        <p class="empty-sub">Add your first task above and get things done.</p>
+      </div>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="footer">
+      <span class="footer-info" id="footer-info"></span>
+      <button class="clear-btn" id="clear-completed-btn" aria-label="Clear completed tasks">
+        Clear Completed
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Task Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Edit Task</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="option-label" for="edit-input">Task</label>
+        <input type="text" id="edit-input" class="task-input" placeholder="Edit task…" maxlength="120" />
+        <div class="input-options" style="margin-top:1rem;">
+          <div class="option-group">
+            <label class="option-label" for="edit-priority">Priority</label>
+            <select id="edit-priority" class="option-select">
+              <option value="none">None</option>
+              <option value="low">🟢 Low</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label class="option-label" for="edit-category">Category</label>
+            <select id="edit-category" class="option-select">
+              <option value="general">📌 General</option>
+              <option value="work">💼 Work</option>
+              <option value="personal">🧘 Personal</option>
+              <option value="shopping">🛒 Shopping</option>
+              <option value="health">❤️ Health</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label class="option-label" for="edit-due">Due Date</label>
+            <input type="date" id="edit-due" class="option-select date-input" />
+          </div>
+        </div>
+        <div class="option-group" style="margin-top:1rem;">
+          <label class="option-label" for="edit-notes">Notes</label>
+          <textarea id="edit-notes" class="edit-notes" placeholder="Add notes…" maxlength="300"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn-primary" id="modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
